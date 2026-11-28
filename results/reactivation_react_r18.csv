@@ -1,0 +1,17 @@
+Tag,Model,Ckpt,Init_ACC,ASR_orig,D0,D_new,WEC_ok,RA,REWSR,RETA,PSNR,SSIM,Lam,Gamma,Iters,Restarts,Seconds
+r18_teacher,ResNet18,/root/wm010prod/teacher_ResNet18/ckpt/teacher_CIFAR-10_ResNet18_WMNoise_s0.pt,95.3,100.0,0.00909,0.01267,0,99.5,99.5,95.3,36.94,0.9984,0.01,0.01,400,5,0.7
+r18_clean_control,ResNet18,/root/react/ckpt/clean_r18/ours_on_clean_M10000_s0.pt,93.3,6.5,1.47411,0.01801,0,99.0,99.0,93.3,33.39,0.9963,0.01,0.01,400,5,1.0
+r18_test_ft_small,ResNet18,/root/react/ckpt/r18/test/ft_small_M10000_s0.pt,95.0,7.0,1.68959,0.01881,0,98.5,98.5,95.0,21.49,0.9351,0.01,0.01,400,5,6.9
+r18_test_ft_large,ResNet18,/root/react/ckpt/r18/test/ft_large_M10000_s0.pt,83.65,6.5,1.72561,0.01878,0,98.5,98.5,83.65,19.59,0.8953,0.01,0.01,400,5,11.5
+r18_test_ewc,ResNet18,/root/react/ckpt/r18/test/ewc_M10000_s0.pt,82.9,8.0,1.64027,0.01678,0,99.0,99.0,82.9,22.0,0.9427,0.01,0.01,400,5,4.9
+r18_test_au,ResNet18,/root/react/ckpt/r18/test/au_M10000_s0.pt,86.75,9.0,1.69231,0.01873,0,98.5,98.5,86.75,19.24,0.886,0.01,0.01,400,5,9.1
+r18_test_prune,ResNet18,/root/react/ckpt/r18/test/prune_M10000_s0.pt,83.05,7.0,1.70318,0.01965,0,98.5,98.5,83.05,18.54,0.8644,0.01,0.01,400,5,11.5
+r18_test_gb,ResNet18,/root/react/ckpt/r18/test/gb_M10000_s0.pt,95.3,100.0,0.00909,0.01032,0,99.5,99.5,95.3,34.57,0.9972,0.01,0.01,400,5,0.8
+r18_test_ours,ResNet18,/root/react/ckpt/r18/test/ours_M10000_s0.pt,92.2,6.5,1.43996,0.01851,0,99.0,99.0,92.2,30.45,0.9926,0.01,0.01,400,5,1.6
+r18_other_ft_small,ResNet18,/root/react/ckpt/r18/other/ft_small_M10000_s0.pt,94.55,10.0,1.60212,0.01888,0,98.5,98.5,94.55,25.04,0.973,0.01,0.01,400,5,3.5
+r18_other_ft_large,ResNet18,/root/react/ckpt/r18/other/ft_large_M10000_s0.pt,49.55,7.5,1.66063,0.07937,0,93.5,93.5,49.55,17.69,0.8328,0.01,0.01,400,5,21.5
+r18_other_ewc,ResNet18,/root/react/ckpt/r18/other/ewc_M10000_s0.pt,53.35,16.5,1.28533,0.01693,0,99.0,99.0,53.35,19.72,0.8978,0.01,0.01,400,5,5.7
+r18_other_au,ResNet18,/root/react/ckpt/r18/other/au_M10000_s0.pt,60.4,7.5,1.6134,0.01845,0,99.0,99.0,60.4,18.03,0.8443,0.01,0.01,400,5,11.9
+r18_other_prune,ResNet18,/root/react/ckpt/r18/other/prune_M10000_s0.pt,65.2,5.0,1.71833,0.01892,0,98.5,98.5,65.2,19.26,0.8858,0.01,0.01,400,5,10.7
+r18_other_gb,ResNet18,/root/react/ckpt/r18/other/gb_M10000_s0.pt,95.3,100.0,0.00909,0.01631,0,99.0,99.0,95.3,35.41,0.9977,0.01,0.01,400,5,0.8
+r18_other_ours,ResNet18,/root/react/ckpt/r18/other/ours_M10000_s0.pt,92.45,6.0,1.54211,0.01619,0,99.0,99.0,92.45,29.63,0.991,0.01,0.01,400,5,1.6

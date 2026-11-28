@@ -1,0 +1,9 @@
+Tag,Model,Target,Ckpt,ACC,D0,D_new,RA
+C1_random_init_target0,ResNet18,0,random-init,10.56,0.9067,0.90414,0.0
+C2_removed_target7,ResNet18,7,/root/react/ckpt/r18/test/ours_M10000_s0.pt,94.48,1.56254,0.01174,100.0
+C3_teacher_target7,ResNet18,7,/root/wm010prod/teacher_ResNet18/ckpt/teacher_CIFAR-10_ResNet18_WMNoise_s0.pt,95.73,1.64098,0.01962,100.0
+C4a_removed_target0,ResNet18,0,/root/react/ckpt/r18/test/ours_M10000_s0.pt,94.48,1.51958,0.01774,100.0
+C4b_teacher_target0,ResNet18,0,/root/wm010prod/teacher_ResNet18/ckpt/teacher_CIFAR-10_ResNet18_WMNoise_s0.pt,95.73,1.6021,0.01896,98.0
+C4c_x(removed)->teacher,ResNet18,0,transfer,95.73,,,34.0
+C4d_x(teacher)->removed,ResNet18,0,transfer,94.48,,,10.0
+C4e_pure_noise->teacher,ResNet18,0,noise,,,,0.0

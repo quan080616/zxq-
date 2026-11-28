@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pt
+*.pth
+*.tgz
+*.zip
+data/
+out*/
+logs/
+.DS_Store

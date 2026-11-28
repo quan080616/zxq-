@@ -1,0 +1,17 @@
+Tag,Model,Ckpt,Init_ACC,ASR_orig,D0,D_new,WEC_ok,RA,REWSR,RETA,PSNR,SSIM,Lam,Gamma,Iters,Restarts,Seconds
+vgg_teacher,VGG16,/root/wm010prod/teacher_VGG16/ckpt/teacher_CIFAR-10_VGG16_WMNoise_s0.pt,93.25,100.0,0.01381,0.02689,0,99.0,99.0,93.25,19.83,0.9021,0.01,0.01,400,5,20.7
+vgg_clean_control,VGG16,/root/react/ckpt/clean_vgg/ours_on_clean_M4000_s0.pt,90.75,10.5,1.4798,0.01792,0,99.0,99.0,90.75,18.54,0.8635,0.01,0.01,400,5,20.0
+vgg_test_ft_small,VGG16,/root/react/ckpt/vgg/test/ft_small_M4000_s0.pt,92.9,41.5,1.00503,0.01545,0,99.0,99.0,92.9,19.48,0.8916,0.01,0.01,400,5,4.6
+vgg_test_ft_large,VGG16,/root/react/ckpt/vgg/test/ft_large_M4000_s0.pt,65.5,10.5,1.56915,0.01874,0,98.5,98.5,65.5,19.21,0.8839,0.01,0.01,400,5,8.0
+vgg_test_ewc,VGG16,/root/react/ckpt/vgg/test/ewc_M4000_s0.pt,45.65,29.0,1.12655,0.01708,0,99.0,99.0,45.65,19.85,0.9011,0.01,0.01,400,5,6.7
+vgg_test_au,VGG16,/root/react/ckpt/vgg/test/au_M4000_s0.pt,73.95,10.5,1.66448,0.01961,0,98.5,98.5,73.95,17.57,0.8272,0.01,0.01,400,5,18.0
+vgg_test_prune,VGG16,/root/react/ckpt/vgg/test/prune_M4000_s0.pt,34.5,20.5,1.10738,0.04739,0,99.0,99.0,34.5,19.93,0.9051,0.01,0.01,400,5,20.8
+vgg_test_gb,VGG16,/root/react/ckpt/vgg/test/gb_M4000_s0.pt,93.25,100.0,0.01381,0.02759,0,99.0,99.0,93.25,19.93,0.9045,0.01,0.01,400,5,20.7
+vgg_test_ours,VGG16,/root/react/ckpt/vgg/test/ours_M4000_s0.pt,91.55,9.5,1.48956,0.0192,0,99.0,99.0,91.55,18.34,0.8562,0.01,0.01,400,5,18.9
+vgg_other_ft_small,VGG16,/root/react/ckpt/vgg/other/ft_small_M4000_s0.pt,92.25,28.5,1.30825,0.0157,0,99.0,99.0,92.25,19.71,0.8978,0.01,0.01,400,5,9.9
+vgg_other_ft_large,VGG16,/root/react/ckpt/vgg/other/ft_large_M4000_s0.pt,32.15,14.0,1.10456,0.01942,0,99.5,99.5,32.15,19.99,0.9056,0.01,0.01,400,5,7.3
+vgg_other_ewc,VGG16,/root/react/ckpt/vgg/other/ewc_M4000_s0.pt,35.25,4.5,1.33728,0.06937,0,99.5,99.5,35.25,22.63,0.9531,0.01,0.01,400,5,20.7
+vgg_other_au,VGG16,/root/react/ckpt/vgg/other/au_M4000_s0.pt,42.9,16.5,1.26687,0.01925,0,98.5,98.5,42.9,18.28,0.8545,0.01,0.01,400,5,10.5
+vgg_other_prune,VGG16,/root/react/ckpt/vgg/other/prune_M4000_s0.pt,40.2,10.5,1.11609,0.01992,0,98.5,98.5,40.2,18.08,0.8461,0.01,0.01,400,5,10.8
+vgg_other_gb,VGG16,/root/react/ckpt/vgg/other/gb_M4000_s0.pt,93.25,100.0,0.01381,0.04379,0,98.0,98.0,93.25,19.92,0.9044,0.01,0.01,400,5,20.7
+vgg_other_ours,VGG16,/root/react/ckpt/vgg/other/ours_M4000_s0.pt,90.25,9.5,1.33945,0.01809,0,98.5,98.5,90.25,29.09,0.9897,0.01,0.01,400,5,2.1

@@ -1,0 +1,9 @@
+Tag,Model,Target,Ckpt,ACC,D0,D_new,RA
+C1_random_init_target0,VGG16,0,random-init,10.27,0.89921,0.89792,20.0
+C2_removed_target7,VGG16,7,/root/react/ckpt/vgg/test/ours_M4000_s0.pt,92.36,1.56336,0.0268,98.0
+C3_teacher_target7,VGG16,7,/root/wm010prod/teacher_VGG16/ckpt/teacher_CIFAR-10_VGG16_WMNoise_s0.pt,93.66,1.64866,0.95719,32.0
+C4a_removed_target0,VGG16,0,/root/react/ckpt/vgg/test/ours_M4000_s0.pt,92.36,1.55885,0.13254,88.0
+C4b_teacher_target0,VGG16,0,/root/wm010prod/teacher_VGG16/ckpt/teacher_CIFAR-10_VGG16_WMNoise_s0.pt,93.66,1.60213,0.04097,98.0
+C4c_x(removed)->teacher,VGG16,0,transfer,93.66,,,100.0
+C4d_x(teacher)->removed,VGG16,0,transfer,92.36,,,18.0
+C4e_pure_noise->teacher,VGG16,0,noise,,,,0.0

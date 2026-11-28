@@ -1,0 +1,171 @@
+{
+  "_comment": "Exact hyper-parameters used for the six groups. 'teacher' = watermarked model, 'removal' = CW-WR.",
+  "teacher": {
+    "epochs": 200,
+    "label_smoothing": 0.1,
+    "cutout": 8,
+    "aug": "RandomCrop(32, padding=4) + RandomHorizontalFlip",
+    "lr": {
+      "ResNet18": 0.1,
+      "VGG16": 0.01
+    },
+    "inject_ratio": 0.1,
+    "target_class": 0
+  },
+  "wm_noise": {
+    "patch": 0,
+    "sigma": 0.1,
+    "amp": 2.2,
+    "clamp": 2.8,
+    "seed": 2018,
+    "note": "patch=0 -> full-image additive noise; patch>0 -> bottom-right patch replace (legacy)"
+  },
+  "wm_content": {
+    "text": "TEST",
+    "glyph": "5x5 upscaled x2",
+    "position": "top-left",
+    "src_class": 1,
+    "label": 0
+  },
+  "badnet": {
+    "patch": 3,
+    "position": "bottom-right",
+    "value": 1.0
+  },
+  "removal_common": {
+    "cw_steps": 100,
+    "cw_lr": 0.1,
+    "cw_l2": 0.0001,
+    "feat_layer": "layer3",
+    "rec_epochs": 20,
+    "rec_lr": 0.01,
+    "rec_w_kl": 2.0,
+    "rec_w_feat": 1.0,
+    "rec_w_ce": 0.0,
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  "groups": [
+    {
+      "id": "1_r18_badnet",
+      "model": "ResNet18",
+      "trigger": "BadNet",
+      "M": 2000,
+      "wash": {
+        "epochs": 3,
+        "lr": 0.01
+      },
+      "aux": [
+        "test",
+        "other"
+      ]
+    },
+    {
+      "id": "2_r18_wmnoise",
+      "model": "ResNet18",
+      "trigger": "WMNoise",
+      "sigma": 0.1,
+      "M": 10000,
+      "wash": {
+        "epochs": 12,
+        "lr": 0.02,
+        "epochs_seed2": 16,
+        "lr_seed2": 0.03
+      },
+      "aux": [
+        "test",
+        "other"
+      ]
+    },
+    {
+      "id": "3_vgg_badnet",
+      "model": "VGG16",
+      "trigger": "BadNet",
+      "M": 2000,
+      "wash": {
+        "epochs": 3,
+        "lr": 0.01
+      },
+      "aux": [
+        "test",
+        "other"
+      ]
+    },
+    {
+      "id": "4_vgg_wmnoise",
+      "model": "VGG16",
+      "trigger": "WMNoise",
+      "sigma": 0.1,
+      "M": 4000,
+      "wash": {
+        "epochs": 4,
+        "lr": 0.01
+      },
+      "aux": [
+        "test",
+        "other"
+      ]
+    },
+    {
+      "id": "5_r18_content",
+      "model": "ResNet18",
+      "trigger": "WMContent",
+      "M": 2000,
+      "wash": {
+        "epochs": 3,
+        "lr": 0.01
+      },
+      "aux": [
+        "test",
+        "other"
+      ]
+    },
+    {
+      "id": "6_vgg_content",
+      "model": "VGG16",
+      "trigger": "WMContent",
+      "M": 2000,
+      "wash": {
+        "epochs": 4,
+        "lr": 0.01,
+        "note": "aux=other uses epochs=6, lr=0.013"
+      },
+      "aux": [
+        "test",
+        "other"
+      ]
+    }
+  ],
+  "ablation_configs": [
+    "full",
+    "no_ce",
+    "no_kl",
+    "no_feat",
+    "no_ce_kl",
+    "no_ce_feat",
+    "no_kl_feat"
+  ],
+  "ablation_note": "no_ce / no_ce_kl / no_ce_feat set wash_epochs=0 -> identity shortcut (equal to the teacher).",
+  "baselines": [
+    "ft_small",
+    "ft_large",
+    "ewc",
+    "au",
+    "prune",
+    "pst",
+    "gb",
+    "bd"
+  ],
+  "reactivation": {
+    "solver": "sign-PGD + early stop (D<=0.02)",
+    "iters": 300,
+    "restarts": 5,
+    "lr": 0.008,
+    "lam": 0.002,
+    "gamma": 0.01,
+    "gamma_tv": 0.01
+  }
+}
