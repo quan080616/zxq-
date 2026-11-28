@@ -469,7 +469,6 @@ def train_watermarked(cfg, dataset_name, Ys, Yd, ckpt):
     if ckpt:
         os.makedirs(os.path.dirname(ckpt), exist_ok=True)
         torch.save(model.state_dict(), ckpt)
-        log(f"  保存 {ckpt}")
     return model, train_norm, test_set, nc
 
 
@@ -769,6 +768,7 @@ def main():
     ap.add_argument("--teacher-ckpt", default="",
                     help="指定教师权重路径（跨 out-dir 复用，避免重训）")
     ap.add_argument("--data-dir", default=DEFAULTS["data_dir"])
+    ap.add_argument("--save-ckpt", type=str, default="")
     ap.add_argument("--out-dir", default=DEFAULTS["out_dir"])
     ap.add_argument("--plot-only", action="store_true")
     args = ap.parse_args()
@@ -818,6 +818,12 @@ def main():
                     model, secs = run_removal(cfg_run, teacher, train_norm, M, nc)
                     acc, wsr = eval_acc(model, test_set, cfg["eval_num"]), eval_wsr(model, wm_x, wm_y)
                     log(f"  M={M}: ACC={acc:.2f} | WSR={wsr:.2f} | {secs/60:.1f} min")
+                    if getattr(args, "save_ckpt", ""):
+                        _p = args.save_ckpt.replace("{M}", str(M))
+                        import os as _os
+                        _os.makedirs(_os.path.dirname(_p) or ".", exist_ok=True)
+                        torch.save(model.state_dict(), _p)
+                        log(f"  [save-ckpt] -> {_p}")
                     append_row(csv_path, dict(Dataset=ds, Model=cfg["model"], Method=args.method, M=M,
                                               W_Anti=cfg["w_anti"], ACC=f"{acc:.2f}", WSR=f"{wsr:.2f}",
                                               Init_ACC=f"{acc0:.2f}", Init_WSR=f"{wsr0:.2f}",

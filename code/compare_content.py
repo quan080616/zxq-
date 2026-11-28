@@ -112,6 +112,7 @@ def main():
     ap.add_argument("--Yd", type=int, default=0)
     ap.add_argument("--data-dir", default="/root/data_npz")
     ap.add_argument("--include", default=",".join(METHODS))
+    ap.add_argument("--save-ckpt-dir", type=str, default="")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
 
@@ -172,6 +173,7 @@ def main():
 
         acc = eval_with_pre(model, test_loader, pre=pre, draws=draws)
         wsr = wsr_with_pre(model, wm_x, wm_y, pre=pre, draws=draws)
+        _maybe_save(args, method, model)
         sec = time.time() - t0
         rows.append([args.dataset, args.model, method, args.M, 0, round(acc, 2),
                      round(wsr, 2), round(init_acc, 2), round(init_wsr, 2), round(sec, 1)])
@@ -186,5 +188,18 @@ def main():
     print("saved:", args.out)
 
 
+def _maybe_save(args, method, model):
+    d = getattr(args, "save_ckpt_dir", "") or ""
+    if not d:
+        return
+    import os as _os
+    import torch as _torch
+    _os.makedirs(d, exist_ok=True)
+    p = _os.path.join(d, "%s_M%d_s%d.pt" % (str(method), int(getattr(args, "M", 0)), int(getattr(args, "seed", 0))))
+    _torch.save(model.state_dict(), p)
+    print("[save-ckpt-dir]", method, "->", p)
+
+
 if __name__ == "__main__":
     main()
+

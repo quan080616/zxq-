@@ -12,14 +12,14 @@ plus the reactivation study and the noise-strength study.
 
 ## 1. What is in the box
 
-| 目录 | 内容 |
+| Directory | Contents |
 | --- | --- |
-| `code/` | 训练教师、CW 造影子样本、洗白、蒸馏恢复、8 个基线、内容水印、重激活求解器 |
-| `scripts/` | 从 0 复现每一步的 shell 脚本（单机多卡可直接跑） |
-| `configs/` | 六组实验的**精确超参**（教师 / 移除 / 消融 / 基线 / 重激活） |
-| `tools/` | 出表（PNG/PDF）与噪声示意图脚本 |
-| `results/` | 重激活与特异性对照的原始 CSV、本地机制实验 CSV |
-| `docs/` | 复现步骤、论文表格逐格说明、结果汇总 |
+| `code/` | Teacher training, CW shadow-sample crafting, washout, distillation recovery, eight baselines, content watermark, and the reactivation solver |
+| `scripts/` | Shell scripts that reproduce every step from scratch (runnable on a single machine with one or more GPUs) |
+| `configs/` | **Exact hyper-parameters** for the six settings (teacher / removal / ablation / baselines / reactivation) |
+| `tools/` | Table rendering (PNG/PDF) and the noise-pattern illustration scripts |
+| `results/` | Raw CSVs of the reactivation and specificity controls, plus the local mechanism-study CSVs |
+| `docs/` | Reproduction steps, cell-by-cell description of every paper table, and the result summary |
 
 ## 2. Experimental setup (summary)
 
