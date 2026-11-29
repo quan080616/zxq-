@@ -90,3 +90,30 @@ a never-watermarked model reaches RA≈99% as well, i.e. RA alone is not evidenc
 
 MIT (see `LICENSE`). The `WM_content` / `WM_noise` watermark definitions are adapted from
 Zhang et al., *Protecting Intellectual Property of Deep Neural Networks with Watermarking*, ASIACCS 2018.
+
+## 6. Reactivation study (six groups)
+
+Following Nie et al. (ACM TIST 2026), for every removed model we optimise a **new trigger**
+(PGD+TV, λ=2e-3, γ=1e-2, 300 steps, 5 restarts, n=200 test images, target class 0) and then
+measure the same trigger on both our removed model and a **clean model that never saw a watermark**.
+The original watermark is measured at the same time, together with `D0 = ||f(x_wm;θ') - y_wm||²`.
+
+| Group | Backbone | Watermark | Clean ACC (removed/clean) | Original hit | New-trigger hit | D0 |
+| --- | --- | --- | --- | --- | --- | --- |
+| ① | ResNet18 | BadNet | 90.4 / 96.3 | 10.5 / 11.0 | 99.0–99.5 / 42.5–46.0 | 1.4515 / 1.4741 |
+| ② | ResNet18 | WM_noise | 92.2 / 93.3 | 6.0 / 8.5 | 99.0–99.5 / 17.0–18.0 | 1.4400 / 1.4741 |
+| ⑤ | ResNet18 | WM_content | 80.45 / 96.3 | 0.0–0.5 / 0.0 | 98.5–99.0 / 33.5–51.5 | 1.8096 / 1.7742 |
+| ③ | VGG16 | BadNet | 85.5 / 93.6 | 12.5 / 10.0 | 98.5 / 26.5–31.0 | 1.2564 / 1.5903 |
+| ④ | VGG16 | WM_noise | 86.75 / 93.6 | 5.5 / 10.0 | 98.0–98.5 / 31.5–34.0 | 1.4914 / 1.5864 |
+| ⑥ | VGG16 | WM_content | 83.0 / 84.8 | 0.0 / 0.5 | 99.0–99.5 / 5.0–8.0 | 1.2625 / 1.9361 |
+
+Take-aways: the original watermarks are gone in all six groups (0–12.5% ≈ chance, D0 jumped from 0.01 to 1.26–1.94);
+a re-optimised trigger can still reach 98–99% on the removed model, but for five of the six groups it also fires on the
+clean model (17–52%), i.e. it is a transferable adversarial pattern rather than a recovered watermark. Only the
+VGG16+WM_content trigger is model-specific (5–8%), and even that is not evidence of a residual watermark (a clean model can be optimised
+to 98.5% too). Details: [`docs/REACTIVATION.md`](docs/REACTIVATION.md), raw numbers:
+[`results/reactivation_six_groups.csv`](results/reactivation_six_groups.csv).
+
+Documents (Chinese, one page each): `docs/水印重激活_六组汇总_移除模型与干净模型.pdf`,
+`docs/水印重激活_VGG16三组_移除模型与干净模型.pdf`, `docs/水印重激活_内容水印两组_移除模型与干净模型.pdf`,
+`docs/水印重激活_pilot验证_单实验.pdf`.

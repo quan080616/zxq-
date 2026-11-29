@@ -145,42 +145,22 @@ def main():
     ap.add_argument("--target", type=int, default=0)
     ap.add_argument("--out", default="/root/react/react_raw.csv")
     ap.add_argument("--save-x", default="")
-    ap.add_argument("--content-ys", type=int, default=1, help="WMContent 的源类 Ys")
-    ap.add_argument("--content-yd", type=int, default=0, help="WMContent 的目标类 Yd")
     args = ap.parse_args()
 
     _, _, test_set, num_classes, _ = core.build_data("CIFAR-10", "other")
     eval_loader = DataLoader(Subset(test_set, range(core.EVAL_NUM)), batch_size=200, shuffle=False)
-    if args.trigger == "WMContent":
-        import wm_removal_cw as W
-        picked = []
-        for i in range(len(test_set)):
-            x, y = test_set[i]
-            if int(y) == args.content_ys:
-                picked.append(x)
-            if len(picked) >= args.n:
-                break
-        clean = torch.stack(picked).to(core.DEVICE)
-        clean = W.apply_wm(clean)          # 画上 "TEST"
-        trig = lambda t: t                 # 输入已经是带水印的图
-    else:
-        clean = torch.stack([test_set[i][0] for i in range(core.EVAL_NUM, core.EVAL_NUM + args.n)]).to(core.DEVICE)
-        trig = core.TRIGGERS[args.trigger]
+    clean = torch.stack([test_set[i][0] for i in range(core.EVAL_NUM, core.EVAL_NUM + args.n)]).to(core.DEVICE)
 
-    if args.trigger == "WMContent":
-        import wm_removal_cw as W2
-        model = W2.build_model(args.model, num_classes).to(core.DEVICE)
-    else:
-        model = core.build_model(args.model, num_classes).to(core.DEVICE)
+    model = core.build_model(args.model, num_classes).to(core.DEVICE)
     model.load_state_dict(torch.load(args.ckpt, map_location="cpu", weights_only=False))
     model.eval()
 
     # 基线：干净 ACC / 原始触发器 ASR
-    asr_orig, acc_clean = core.evaluate(model, eval_loader, trig(clean))
+    asr_orig, acc_clean = core.evaluate(model, eval_loader, core.TRIGGERS[args.trigger](clean))
     y_wm = torch.zeros(clean.shape[0], num_classes, device=core.DEVICE)
     y_wm[:, args.target] = 1.0
     with torch.no_grad():
-        prob0 = F.softmax(model(trig(clean)), dim=1)
+        prob0 = F.softmax(model(core.TRIGGERS[args.trigger](clean)), dim=1)
         D0 = ((prob0 - y_wm) ** 2).sum(1).mean().item()
 
     lo, hi = bounds_from_data()

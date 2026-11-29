@@ -1,0 +1,5 @@
+trigger,model,ASR_target
+T_orig,removed,0.5
+T_orig,clean,0.0
+T_removed,removed,99.0
+T_removed,clean,48.0

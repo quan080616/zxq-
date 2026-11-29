@@ -1,0 +1,13 @@
+group,backbone,watermark,model,n_reactivation_runs,clean_acc_pct,orig_watermark_hit_pct,new_trigger_hit_pct,D0
+①,ResNet18,BadNet,ours (removed),3,90.40,10.5,99.0–99.5,1.4515
+①,ResNet18,BadNet,clean model (no watermark),3,96.30,11.0,42.5–46.0,1.4741
+②,ResNet18,WM_noise,ours (removed),3,92.20,6.0,99.0–99.5,1.4400
+②,ResNet18,WM_noise,clean model (no watermark),3,93.30,8.5,17.0–18.0,1.4741
+⑤,ResNet18,WM_content,ours (removed),10,80.45,0.0–0.5,98.5–99.0,1.8096
+⑤,ResNet18,WM_content,clean model (no watermark),10,96.30,0.0,33.5–51.5,1.7742
+③,VGG16,BadNet,ours (removed),3,85.50,12.5,98.5,1.2564
+③,VGG16,BadNet,clean model (no watermark),3,93.60,10.0,26.5–31.0,1.5903
+④,VGG16,WM_noise,ours (removed),3,86.75,5.5,98.0–98.5,1.4914
+④,VGG16,WM_noise,clean model (no watermark),3,93.60,10.0,31.5–34.0,1.5864
+⑥,VGG16,WM_content,ours (removed),8,83.00,0.0,99.0–99.5,1.2625
+⑥,VGG16,WM_content,clean model (no watermark),8,84.80,0.5,5.0–8.0,1.9361
